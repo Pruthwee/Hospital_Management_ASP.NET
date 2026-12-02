@@ -1,0 +1,32 @@
+# Build output and tooling
+**/bin/
+**/obj/
+bin/
+obj/
+.git/
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+launchSettings.json
+*.md
+**/*.pdb
+**/*.log
+TestResults/
+# NuGet packages are restored inside the build stage
+Code/packages/
+# Not part of the application image
+docs/
+scripts/
+kubernetes/
+docker-compose.yml
+Dockerfile
+.dockerignore
+.gitignore
+.gitattributes
+images/
+Database Files/
+Database Schema.pdf
+Hospital_mgmt_MSSQL.sql
+LICENSE

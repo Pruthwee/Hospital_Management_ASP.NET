@@ -1,0 +1,16 @@
+services:
+  hospital-management-with-blocker:
+    image: hospital-management-with-blocker:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      # Credentials: taken from the shell that runs compose, never written here
+      ConnectionStrings__sqlCon1: ${ConnectionStrings__sqlCon1:?set ConnectionStrings__sqlCon1}
+      REDIS_CONNECTION_STRING: ${REDIS_CONNECTION_STRING:?set REDIS_CONNECTION_STRING}
+    volumes:
+      - ./logs:C:/inetpub/logs/LogFiles
+      - ./config:C:/app-config

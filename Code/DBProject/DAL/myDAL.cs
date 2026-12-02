@@ -15,7 +15,8 @@ namespace DBProject.DAL
     {
 		//connection string of the server database
         private static readonly string connString =
-            System.Configuration.ConfigurationManager.ConnectionStrings["sqlCon1"].ConnectionString;
+            Environment.GetEnvironmentVariable("ConnectionStrings__sqlCon1")
+            ?? System.Configuration.ConfigurationManager.ConnectionStrings["sqlCon1"].ConnectionString;
 
 
 

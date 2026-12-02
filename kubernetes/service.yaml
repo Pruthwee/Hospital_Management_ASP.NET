@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hospital-management-with-blocker-service
+  namespace: hospital-management-with-blocker
+  labels:
+    app: hospital-management-with-blocker
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: hospital-management-with-blocker
