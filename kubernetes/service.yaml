@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hospitalmanagwithblockegcp-service
+  namespace: hospitalmanagwithblockegcp
+  labels:
+    app: hospitalmanagwithblockegcp
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+  selector:
+    app: hospitalmanagwithblockegcp

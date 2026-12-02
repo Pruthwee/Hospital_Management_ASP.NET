@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hospitalmanagwithblockegcp-ingress
+  namespace: hospitalmanagwithblockegcp
+  labels:
+    app: hospitalmanagwithblockegcp
+  annotations:
+    kubernetes.io/ingress.class: gce
+spec:
+  rules:
+    - host: hospitalmanagwithblockegcp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hospitalmanagwithblockegcp-service
+                port:
+                  number: 80

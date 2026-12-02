@@ -1,0 +1,26 @@
+# HospitalManagWithBlockeGcp: the application's own container only.
+# Windows containers (IIS): run it on a Windows host in Windows-container mode, whose OS version matches the image.
+# SQL Server and Redis are external services reached through the variables below; none is started here.
+# Set the variables in the shell that runs compose first, for example (PowerShell):
+#   $env:ConnectionStrings__sqlCon1 = "Data Source=<host>;Initial Catalog=DBProject;User Id=<user>;Password=<password>"
+#   $env:REDIS_CONNECTION_STRING = "<host>:6379,password=<password>,ssl=false"
+services:
+  hospitalmanagwithblockegcp:
+    image: hospitalmanagwithblockegcp:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__sqlCon1: "${ConnectionStrings__sqlCon1:?set ConnectionStrings__sqlCon1}"
+      REDIS_CONNECTION_STRING: "${REDIS_CONNECTION_STRING:?set REDIS_CONNECTION_STRING}"
+    volumes:
+      - app-logs:C:\inetpub\logs\LogFiles
+      - app-data:C:\inetpub\wwwroot\App_Data
+    restart: unless-stopped
+
+volumes:
+  app-logs:
+  app-data:

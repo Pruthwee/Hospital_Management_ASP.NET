@@ -1,0 +1,29 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.git/
+.gitattributes
+*.md
+**/*.md
+.vs/
+.vscode/
+*.user
+**/*.user
+*.suo
+.DS_Store
+launchSettings.json
+**/launchSettings.json
+*.pdb
+**/*.pdb
+docs/
+scripts/
+kubernetes/
+docker-compose.yml
+Dockerfile
+.dockerignore
+images/
+Database Files/
+Database Schema.pdf
+Hospital_mgmt_MSSQL.sql
+LICENSE
